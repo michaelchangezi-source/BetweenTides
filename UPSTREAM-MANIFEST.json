@@ -92,18 +92,5 @@
     "navigation.js": "2229bc0bee60ffad805fe0c3a641a21865377aadde7d62c32eb68ed0ba70a6b3"
   },
   "note": "Inherited activity modules retained byte-for-byte. assets/ and vendor/ included with original credits.",
-  "localPatches": {
-    "shower-appearance.js": {
-      "sha256": "cebde93ef7f15ae1136388eaa6309af0f8f6089de69f99ac5a456196b440c1e6",
-      "reason": "Michael shoulder/back/neck fitted-surface fairing and posed-space normals."
-    },
-    "joint-surface.js": {
-      "sha256": "53257a398686a1c97da3f6f29f8180395462496c129a340dd7b99dc220777ef2",
-      "reason": "Preserve wrist cross-section while holding hands; all original Last Home files remain unchanged."
-    },
-    "joint-surface-corrective.js": {
-      "sha256": "ec15c6dc8efa4207a15474b4ad96183490f1d0331728533b807b217a85f29774",
-      "reason": "Optional bounded Michael shoulder corrective for raised-arm poses."
-    }
-  }
+  "localPatches": {}
 }

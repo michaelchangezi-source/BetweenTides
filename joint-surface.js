@@ -31,7 +31,7 @@ export function createWristContour(local,height){
    const delta=point.clone().sub(p.wrist),along=delta.dot(p.axis);if(along<-.07||along>.025)continue;
    const x=delta.dot(p.width),z=delta.dot(p.depth),r=Math.hypot(x/p.halfWidth,z/p.halfDepth);if(r<.15||r>=1)continue;
    const blend=(1-THREE.MathUtils.smoothstep(Math.abs(along+.008),.010,.062))*(1-THREE.MathUtils.smoothstep(along,.005,.025));
-   const scale=1+(1/r-1)*blend*.9;const correction=p.width.clone().multiplyScalar(x*(scale-1)).addScaledVector(p.depth,z*(scale-1));correction.clampLength(0,.012);point.add(correction);info.vertices++;info.maxCorrectionMm=Math.max(info.maxCorrectionMm,correction.length()*1000);
+   const scale=1+Math.min(.18,1/r-1)*blend;const correction=p.width.clone().multiplyScalar(x*(scale-1)).addScaledVector(p.depth,z*(scale-1));point.add(correction);info.vertices++;info.maxCorrectionMm=Math.max(info.maxCorrectionMm,correction.length()*1000);
   }
  }};
 }
