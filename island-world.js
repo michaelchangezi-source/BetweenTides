@@ -47,8 +47,4 @@ export function makeWorld(scene){
  for(const [id,l] of Object.entries(LOCATIONS)){const marker=mesh(new T.TorusGeometry(.65,.025,5,36),new T.MeshBasicMaterial({color:'#ebd493',transparent:true,opacity:.65,depthTest:false}),l.x,.07,l.z);marker.rotation.x=-Math.PI/2;markers[id]=marker;}
  return {root,colliders,markers,buildings,update(time,state){flame.scale.y=.8+Math.sin(time*8)*.13;firelight.intensity=3+Math.sin(time*9)*.3;for(const [id,b]of Object.entries(buildings))b.visible=state.builds.includes(id)||(id==='shelter'&&state.chapter>0);for(const [id,m]of Object.entries(markers)){m.material.color.set(state.mode==='story'&&!state.completed&&id===state.target?'#fff1ad':'#d3dfcd');m.scale.setScalar(id===state.target?1+Math.sin(time*2)*.07:.75);}ocean.position.y=-.21+Math.sin(time*.35)*.035;}};
 }
-export function makePrivateRoot(scene){const root=new T.Group();root.visible=false;scene.add(root);const wood=new T.MeshStandardMaterial({color:'#76573e',roughness:1}),cloth=new T.MeshStandardMaterial({color:'#b5ad8c',roughness:1});
- const box=(name,w,h,d,x,y,z,parent=root,mat=wood)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),mat);o.name=name;o.position.set(x,y,z);o.receiveShadow=true;parent.add(o);return o;};
- box('timber-platform',9,.1,11,0,-.08,1);const bed=new T.Group();bed.name='couple-bed';root.add(bed);box('bed-frame',2.4,.4,2.4,1.7,.2,3.9,bed);box('mattress',2.4,.16,2.2,1.7,.53,3.9,bed,cloth);box('headboard',2.4,.6,.12,1.7,.6,5.05,bed);
- const room=new T.Group();room.name='private-shower-enclosure';root.add(room);box('shower-floor',2.5,.08,2.3,-1.65,-.03,-1.7,room);const screen=box('bamboo-privacy-screen',.08,2.3,2.5,-2.9,1.15,-1.7,room);screen.userData.hideDuringCoupleActivity=true;box('opaque-closed-sliding-privacy-door',.08,2.3,2.2,-.4,1.15,-1.7,room);const barrel=box('gravity-water-tank',.7,.5,.6,-1.7,2.45,-1.7,room);barrel.userData.hideDuringCoupleActivity=true;
- return root;}
+

@@ -88,7 +88,8 @@
     "vendor/three.module.js": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495",
     "wash-balance.js": "5aab32d0891ecc239eb72b8e411f8d3a58d1e08d0bfdaec0c69d647f7b58ec64",
     "wash-position.js": "ea0c819307ab65844b833dbaf7e9874ead531b929569b8c4804c4e2a2025d0a2",
-    "world-map.js": "4b6ab897cf4f6fc8cea19f8c1abb0e29cebbb93479865e002dce63dc856c918e"
+    "world-map.js": "4b6ab897cf4f6fc8cea19f8c1abb0e29cebbb93479865e002dce63dc856c918e",
+    "navigation.js": "2229bc0bee60ffad805fe0c3a641a21865377aadde7d62c32eb68ed0ba70a6b3"
   },
   "note": "Inherited activity modules retained byte-for-byte. assets/ and vendor/ included with original credits."
 }
