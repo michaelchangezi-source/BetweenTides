@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>女主角身形調整 · 潮汐之間</title><link rel="stylesheet" href="caroline-preview.css"></head><body data-subject="GameBodyEditor">
+<aside><a class="back" href="./index.html">← 返回 潮汐之間</a><small>BETWEEN TIDES / CHARACTER CUSTOMIZATION</small><h1>Sunderland</h1><p class="intro">Karina / Sunderland · 共用活動身體 · 獨立保存</p>
+<label>調整角色<select id="heroine"><option value="Sunderland">Sunderland</option><option value="Karina">Karina</option></select></label><p class="intro">胸部及臀部豐滿度：100%–300%。<br>調整時即時預覽；儲存後套用到日常、沖涼及晚安活動。<br>臉部及髮型沿用各自現有外貌。</p>
+<nav class="row"><button data-focus="face" aria-pressed="true">面部近鏡</button><button data-focus="body" aria-pressed="false">全身</button><button data-focus="walk" aria-pressed="false">行走／互動</button></nav>
+<button id="compare" aria-pressed="false" style="width:100%">與現有 Karina 並排比較</button><p id="comparison-note" class="intro" hidden>左：Sunderland · 右：現有 Karina<br>共用女性身體模型 · 同步角度及動作</p><div class="row angles"><button data-yaw="0">正面</button><button data-yaw="0.65">斜側</button><button data-yaw="1.5708">側面</button><button data-yaw="3.1416">背面</button></div>
+<label>測試動作<select id="pose"><option value="idle">站立待機</option><option value="walk">原地行走</option><option value="talk">對話手勢</option><option value="sit">伸腿坐姿</option><option value="reach">抬手關節檢查</option></select></label>
+<details open><summary>身高及身形</summary><div id="body-controls"></div><label>胸部輪廓<select id="chest"></select></label><label>臀部輪廓<select id="hips"></select></label></details>
+<details hidden><summary>臉部微調</summary><div id="face-controls"></div></details>
+<details><summary>獨立關節檢查</summary><div id="joint-controls"></div><button id="reset-joints">重設關節</button></details>
+<button id="save-game" class="primary" style="width:100%;margin-top:18px" disabled>儲存並套用到遊戲</button><div class="row"><button id="apply" class="primary" disabled>儲存目前身形</button><button id="reset" disabled>還原預設</button></div><button id="export" disabled>匯出角色設定</button>
+<p id="status" role="status">正在載入角色資源…</p><details><summary>模型檢查</summary><button id="audit" disabled>檢查骨架／蒙皮</button><pre id="diagnostics"></pre></details></aside>
+<main id="stage"><canvas id="world" tabindex="0" aria-label="女角 3D 身形預覽，可拖曳旋轉，WASD 行走"></canvas><div id="badge">CAROLINE <span>FIRST LOOK / 01</span></div><div id="loading" role="status">正在準備共用女性骨架…</div><div id="instructions">拖曳轉鏡 · 滾輪縮放 · 切換全身檢查比例</div><button id="interact" hidden>與 Michael 交談 · E</button><section id="dialog" hidden aria-label="人物對話"><small>CAROLINE</small><p id="line"></p><button id="close-dialog">繼續預覽</button></section><div id="error" role="alert"></div></main>
+<script type="module" src="caroline-preview.js"></script></body></html>
+
+

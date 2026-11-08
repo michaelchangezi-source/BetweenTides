@@ -1,0 +1,12 @@
+{
+  "source": "https://freesound.org/people/MelvinJaepel/sounds/435468/",
+  "author": "MelvinJaepel",
+  "title": "woman run and breath.wav",
+  "license": "CC0 1.0",
+  "download": "https://cdn.freesound.org/previews/435/435468_6125359-hq.mp3",
+  "downloadSha256": "1c83c68220736e8b739c21dd02c0d2e868a835ecf0570c800597683405c9918e",
+  "outputSha256": "e0c03d95b1b8e124449bc1a58f9d6eb8266a2a4be457b96432531ebddb571be1",
+  "sampleRate": 48000,
+  "seconds": 15.0,
+  "processing": "Mono downmix, DC removal, 75 Hz high-pass, peak 0.62, 90 ms edge fades; no pitch shift."
+}
