@@ -1,8 +1,10 @@
 import * as T from './vendor/three.module.js';
 import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
+import {createSceneryCollision} from './scenery-collision.js';
 import {seededRandom} from './island-terrain.js';
 
 export function coastalKit(assets){
+ const collision=createSceneryCollision();
  const wood=assets.pbr('salvaged_wood','#a4977b'),darkWood=assets.pbr('salvaged_wood','#716550');
  const metal=assets.register(new T.MeshStandardMaterial({color:'#526761',roughness:.76,metalness:.3}));
  const ropeMat=assets.register(new T.MeshStandardMaterial({color:'#9a8964',roughness:1}));
@@ -14,29 +16,31 @@ export function coastalKit(assets){
  const blueCloth=cloth.clone();blueCloth.color.set('#879b99');assets.register(blueCloth);
  const shadeCanvas=document.createElement('canvas');shadeCanvas.width=shadeCanvas.height=64;const shadeCtx=shadeCanvas.getContext('2d'),gradient=shadeCtx.createRadialGradient(32,32,2,32,32,31);gradient.addColorStop(0,'rgba(20,22,16,.3)');gradient.addColorStop(.5,'rgba(20,22,16,.15)');gradient.addColorStop(1,'rgba(20,22,16,0)');shadeCtx.fillStyle=gradient;shadeCtx.fillRect(0,0,64,64);const shadeMaterial=new T.MeshBasicMaterial({map:new T.CanvasTexture(shadeCanvas),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1});
  function groundShade(parent,x,y,z,width,depth){const o=mesh(parent,'soft-ground-contact',new T.PlaneGeometry(width,depth),shadeMaterial,x,y+.012,z);o.rotation.x=-Math.PI/2;o.castShadow=false;return o;}
- function mesh(parent,name,g,m,x=0,y=0,z=0){const o=new T.Mesh(g,m);o.name=name;o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;}
+ function mesh(parent,name,g,m,x=0,y=0,z=0){const o=new T.Mesh(g,m);o.name=name;o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);if(name==='shelter-recovered-fabric-panel'){g.computeBoundingBox();collision.add(o,{kind:'box',hx:(g.boundingBox.max.x-g.boundingBox.min.x)/2,hz:.025},name);}return o;}
  const box=(p,n,w,h,d,x,y,z,m=wood)=>mesh(p,n,new T.BoxGeometry(w,h,d),m,x,y,z);
- function pole(p,n,a,b,r=.05,m=wood){const v=b.clone().sub(a),o=mesh(p,n,new T.CylinderGeometry(r*.86,r,v.length(),9),m);o.position.copy(a).add(b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());return o;}
+ function pole(p,n,a,b,r=.05,m=wood){const v=b.clone().sub(a),o=mesh(p,n,new T.CylinderGeometry(r*.86,r,v.length(),9),m);o.position.copy(a).add(b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());if(/washed-up-driftwood|stacked-drying-firewood|post|screen|windbreak|side-wall|storm-brace|trellis|signal-mast|cooking-tripod|fishing-net-rack/.test(n)&&Math.min(a.y,b.y)<.3)collision.add(p,{kind:'segment',ax:a.x,az:a.z,bx:b.x,bz:b.z,r},n);return o;}
  const v=(x,y,z)=>new T.Vector3(x,y,z);
  function cord(p,a,b,r=.013){return pole(p,'lashed-rope',a,b,r,ropeMat);}
  function knot(p,x,y,z){const o=mesh(p,'rope-binding',new T.TorusGeometry(.065,.013,5,12),ropeMat,x,y,z);o.rotation.x=Math.PI/2;return o;}
  function crate(p,x,y,z,{scale=1,open=false}={}){
-  const g=new T.Group();g.name='salvaged-slatted-crate';g.position.set(x,y,z);g.scale.setScalar(scale);p.add(g);groundShade(g,0,0,0,1,.9);
+  const g=new T.Group();g.name='salvaged-slatted-crate';g.position.set(x,y,z);g.scale.setScalar(scale);p.add(g);collision.add(g,{kind:'box',hx:.37,hz:.33},'物資箱');groundShade(g,0,0,0,1,.9);
   for(let i=0;i<4;i++){const h=.07+i*.12;for(const side of [-1,1]){box(g,'crate-side-plank',.72,.105,.045,0,h,side*.30);box(g,'crate-end-plank',.045,.105,.56,side*.34,h,0);}}
   for(const x of [-.28,.28])for(const z of [-.25,.25])box(g,'crate-corner',.055,.52,.055,x,.25,z,darkWood);
   for(let i=0;i<5;i++){box(g,'crate-base',.13,.04,.58,-.28+i*.14,.015,0);if(!open)box(g,'crate-lid',.13,.04,.63,-.28+i*.14,.5,0);}
   if(open){for(let i=0;i<3;i++)mesh(g,'salvaged-tin',new T.CylinderGeometry(.075,.075,.16,10),metal,-.18+i*.16,.12,0);}return g;
  }
- function bucket(p,x,y,z,scale=1){const g=new T.Group();g.name='recovered-water-container';g.position.set(x,y,z);g.scale.setScalar(scale);p.add(g);mesh(g,'bucket-wall',new T.CylinderGeometry(.22,.18,.38,20,1,true),metal,0,.2,0);const bottom=mesh(g,'bucket-bottom',new T.CircleGeometry(.18,20),metal,0,.012,0);bottom.rotation.x=-Math.PI/2;const lip=mesh(g,'bucket-rim',new T.TorusGeometry(.22,.012,5,24),metal,0,.39,0);lip.rotation.x=Math.PI/2;const handle=mesh(g,'bucket-handle',new T.TorusGeometry(.25,.009,5,20,Math.PI),metal,0,.38,0);return g;}
+ function bucket(p,x,y,z,scale=1){const g=new T.Group();g.name='recovered-water-container';g.position.set(x,y,z);g.scale.setScalar(scale);p.add(g);collision.add(g,{r:.23},'水桶');mesh(g,'bucket-wall',new T.CylinderGeometry(.22,.18,.38,20,1,true),metal,0,.2,0);const bottom=mesh(g,'bucket-bottom',new T.CircleGeometry(.18,20),metal,0,.012,0);bottom.rotation.x=-Math.PI/2;const lip=mesh(g,'bucket-rim',new T.TorusGeometry(.22,.012,5,24),metal,0,.39,0);lip.rotation.x=Math.PI/2;const handle=mesh(g,'bucket-handle',new T.TorusGeometry(.25,.009,5,20,Math.PI),metal,0,.38,0);return g;}
  function lantern(p,x,y,z){const g=new T.Group();g.name='recovered-camp-lantern';g.position.set(x,y,z);p.add(g);mesh(g,'lantern-glass',new T.CylinderGeometry(.075,.075,.19,12),new T.MeshStandardMaterial({color:'#ffe5b5',emissive:'#ffbc66',emissiveIntensity:.7,transparent:true,opacity:.7}),0,.12,0);for(const h of [.015,.225])mesh(g,'lantern-cap',new T.CylinderGeometry(.095,.095,.025,12),metal,0,h,0);for(const a of [0,Math.PI/2,Math.PI,Math.PI*1.5])pole(g,'lantern-guard',v(Math.sin(a)*.083,.02,Math.cos(a)*.083),v(Math.sin(a)*.083,.23,Math.cos(a)*.083),.006,metal);return g;}
- function table(p,x,y,z,{width=1.5,depth=.65,height=.8}={}){const g=new T.Group();g.name='lashed-driftwood-workbench';g.position.set(x,y,z);p.add(g);for(let i=0;i<5;i++)box(g,'worktop-board',width,.065,depth/5-.01,0,height,-depth*.4+i*depth/5);for(const xx of [-width*.4,width*.4])for(const zz of [-depth*.34,depth*.34]){pole(g,'workbench-leg',v(xx,0,zz),v(xx*.93,height,zz),.045);knot(g,xx,height-.05,zz);}pole(g,'workbench-cross-brace',v(-width*.4,.2,-depth*.34),v(width*.4,height-.1,-depth*.34),.03);return g;}
+ function table(p,x,y,z,{width=1.5,depth=.65,height=.8}={}){const g=new T.Group();g.name='lashed-driftwood-workbench';g.position.set(x,y,z);p.add(g);collision.add(g,{kind:'box',hx:width/2+.02,hz:depth/2+.02},'工作枱／長凳');for(let i=0;i<5;i++)box(g,'worktop-board',width,.065,depth/5-.01,0,height,-depth*.4+i*depth/5);for(const xx of [-width*.4,width*.4])for(const zz of [-depth*.34,depth*.34]){pole(g,'workbench-leg',v(xx,0,zz),v(xx*.93,height,zz),.045);knot(g,xx,height-.05,zz);}pole(g,'workbench-cross-brace',v(-width*.4,.2,-depth*.34),v(width*.4,height-.1,-depth*.34),.03);return g;}
+ function bed(p,x,y,z,{height=.34}={}){const g=new T.Group();g.name='survivor-single-bed';g.position.set(x,y,z);p.add(g);collision.add(g,{kind:'box',hx:.5,hz:1.1},'單人床');for(let i=0;i<10;i++)box(g,'bed-frame-slat',1,.08,.16,0,height-.09,-.91+i*.2);for(const xx of [-.4,.4])for(const zz of [-.85,.85])pole(g,'bed-short-leg',v(xx,0,zz),v(xx,height-.04,zz),.045);box(g,'single-rest-mattress',.94,.1,2,0,height,0,cloth);box(g,'bed-pillow',.65,.09,.34,0,height+.1,-.75,blueCloth);box(g,'folded-bed-blanket',.85,.05,.6,0,height+.08,.62,cloth);return g;}
  function sail(p,name,width,depth,x,y,z){const geometry=new T.PlaneGeometry(width,depth,18,14);geometry.rotateX(-Math.PI/2);const position=geometry.attributes.position;for(let i=0;i<position.count;i++){const xx=position.getX(i),zz=position.getZ(i);position.setY(i,-.38*Math.abs(xx)/(width*.5)+.065*Math.sin(xx*2+zz*.8));}geometry.computeVertexNormals();return mesh(p,name,geometry,cloth.clone(),x,y,z);}
  function bake(group){
+  collision.freeze(group);
   group.updateMatrixWorld(true);const inverse=group.matrixWorld.clone().invert(),batches=new Map(),remove=[];
   group.traverse(o=>{for(let a=o.parent;a&&a!==group;a=a.parent)if(a.userData.dynamic)return;if(!o.isMesh||Array.isArray(o.material)||o.userData.dynamic||o.userData.hideDuringCoupleActivity||o.material.transparent)return;const key=o.material.uuid+'-'+o.castShadow;let entry=batches.get(key);if(!entry){entry={material:o.material,shadow:o.castShadow,geometries:[]};batches.set(key,entry);}const g=o.geometry.clone().applyMatrix4(inverse.clone().multiply(o.matrixWorld));for(const key of Object.keys(g.attributes))if(!['position','normal','uv'].includes(key))g.deleteAttribute(key);entry.geometries.push(g.index?g.toNonIndexed():g);remove.push(o);});
   for(const o of remove)o.removeFromParent();for(const batch of batches.values()){const geometry=mergeGeometries(batch.geometries,false);if(!geometry)continue;const mesh=new T.Mesh(geometry,batch.material);mesh.name='static-camp-details';mesh.castShadow=batch.shadow;mesh.receiveShadow=true;group.add(mesh);for(const g of batch.geometries)g.dispose();}
  }
- return {wood,darkWood,metal,ropeMat,stone,cloth,blueCloth,mesh,box,pole,cord,knot,crate,bucket,lantern,table,sail,bake,v,groundShade};
+ return {wood,darkWood,metal,ropeMat,stone,cloth,blueCloth,mesh,box,pole,cord,knot,crate,bucket,lantern,table,sail,bake,v,groundShade,collision,bed};
 }
 
 export function makeLivedCamp(assets,groundHeight){
@@ -48,7 +52,7 @@ export function makeLivedCamp(assets,groundHeight){
  pole(root,'shelter-ridge-beam',v(0,2.98,-1.5),v(0,2.98,4.1),.06);
  // Low windbreak, rolled bedding, personal storage, and a clear central aisle.
  for(let i=0;i<64;i++)pole(root,'woven-windbreak',v(-2.8+i*.09,0,-1.4),v(-2.8+i*.09,1.0+(i%4)*.035,-1.4),.035,k.darkWood);
- for(const x of [-1.3,1.3]){const mat=mesh(root,'woven-sleeping-mat',new T.BoxGeometry(1.2,.025,2.0),k.cloth,x,.014,.9);mesh(root,'rolled-blanket',new T.CylinderGeometry(.12,.12,1,14),k.blueCloth,x,.13,.03).rotation.z=Math.PI/2;box(root,'folded-canvas',.55,.09,.38,x,.07,1.7,k.cloth);}
+ for(const x of [-1.9,0,1.9])k.bed(root,x,0,.75);
  crate(root,-2.1,0,2.65,{scale:.85,open:true});crate(root,2.05,0,-.45,{scale:.9});lantern(root,1.7,.55,-.35);
  const personal=table(root,-3.85,groundHeight(-3.85,.3),.3,{width:1.35,height:.7});bucket(personal,.35,.73,.1,.7);box(personal,'folded-map',.42,.008,.3,-.25,.74,0,k.cloth);mesh(personal,'map-weight-stone',new T.IcosahedronGeometry(.055,1),k.stone,-.2,.78,.05);crate(root,-3.8,groundHeight(-3.8,-.8),-.8,{open:true});
  const storage=new T.Group();storage.position.set(4.9,groundHeight(4.9,1),1);root.add(storage);crate(storage,-.45,0,0,{open:true});crate(storage,.35,0,.1);crate(storage,.3,.52,.1,{scale:.82});bucket(storage,-.7,0,.8);colliders.push({x:4.9,z:1,r:.8},{x:-3.8,z:-.8,r:.5});
@@ -64,6 +68,7 @@ export function makeLivedCamp(assets,groundHeight){
  for(let i=0;i<3;i++)pole(root,'leaning-fishing-rod',v(-3.1-i*.15,.05,-.4),v(-2.9-i*.07,2.15,-1.35),.012);
  for(const x of [-2.9,2.9])for(const z of [-1.25,3.85])colliders.push({x,z,r:.13});
  const work=table(root,5.5,groundHeight(5.5,-1.2),-1.2,{width:1.6,height:.78});box(work,'tool-roll',.55,.055,.3,-.3,.84,0,k.cloth);pole(work,'salvaged-hand-tool',v(.2,.85,-.2),v(.55,.85,.15),.025,k.metal);crate(work,0,.02,0,{scale:.7});
+ k.collision.add(root,{kind:'segment',ax:3.6,az:2,bx:4.8,bz:2,r:.035},'漁網架');
  // Upgraded side lashing is a visible craft reward.
  const reinforcement=new T.Group();reinforcement.userData.dynamic=true;root.add(reinforcement);for(const side of [-1,1])pole(reinforcement,'storm-brace',v(side*2.85,.1,-1.3),v(side*2.85,1.8,3.8),.05,k.darkWood);buildings.shelter=reinforcement;
  k.bake(root);

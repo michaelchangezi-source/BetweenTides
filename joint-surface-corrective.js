@@ -4,7 +4,7 @@ import {skinTransformAt} from './dual-quaternion-skinning.js';
 
 // Corrections live AFTER skinning. Never inverse-bake a moving pose into the
 // bind surface: nearly singular blend matrices amplify the next frame's motion.
-export function createJointSurfaceCorrective(actor,mesh,source){
+export function createJointSurfaceCorrective(actor,mesh,source,{upperBody=false}={}){
  const g=mesh.geometry,count=g.attributes.position.count,offset=g.attributes.homePoseCorrection,normalOffset=g.attributes.homePoseNormal;if(!offset)return null;
  const keyToGroup=new Map(),members=[],points=[],canonical=new Uint32Array(count);
  for(let i=0;i<count;i++){const p=source[i]?.[0],key=p?p.map(v=>Math.round(v*1e5)).join('/'):'extra'+i;let id=keyToGroup.get(key);if(id===undefined){id=members.length;keyToGroup.set(key,id);members.push([]);points.push(p||[0,20,0]);}members[id].push(i);canonical[i]=id;}
@@ -12,6 +12,7 @@ export function createJointSurfaceCorrective(actor,mesh,source){
  for(let t=0;t<g.index.count;t+=3){const tri=[0,1,2].map(k=>canonical[g.index.getX(t+k)]);faces.push(tri);for(let k=0;k<3;k++){const a=tri[k],b=tri[(k+1)%3];if(a!==b){neighbours[a].add(b);neighbours[b].add(a);}}}
  const pelvis=rigBone(actor,'Pelvis'),relative=(bone,hip)=>hip?pelvis.getWorldQuaternion(new T.Quaternion()).invert().multiply(bone.getWorldQuaternion(new T.Quaternion())):bone.quaternion.clone();
  const regions=[{bones:['L Thigh','R Thigh'].map(n=>rigBone(actor,n)),hip:true,limit:.025,mask:([x,y])=>T.MathUtils.smootherstep(y,-2.4,-1.1)*(1-T.MathUtils.smootherstep(y,.7,1.8))*(1-T.MathUtils.smootherstep(Math.abs(x),2.0,2.7))}];
+ if(upperBody)regions.push({bones:['L UpperArm','R UpperArm','L Clavicle','R Clavicle'].map(n=>rigBone(actor,n)),limit:.025,mask:([x,y])=>T.MathUtils.smootherstep(y,3.6,4.45)*(1-T.MathUtils.smootherstep(y,5.9,6.35))*(1-T.MathUtils.smootherstep(Math.abs(x),2,2.8))});
  for(const [bone,position,radius,limit]of [['Calf',[1.581,-3.695,.320],.90,.014],['Forearm',[3.129,3.493,.132],.80,.012],['Hand',[4.312,2.452,1.757],.48,.006],['Foot',[2.196,-7.448,-.009],.58,.008]])for(const side of ['L','R']){
   const p=new T.Vector3(position[0]*(side==='L'?1:-1),position[1],position[2]);regions.push({bones:[rigBone(actor,side+' '+bone)],limit,mask:v=>1-T.MathUtils.smootherstep(p.distanceTo(new T.Vector3(...v)),radius*.25,radius)});
  }

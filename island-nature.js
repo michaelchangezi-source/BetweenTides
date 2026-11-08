@@ -44,7 +44,7 @@ export function createIslandNature(assets,{retreat=false,clearings=[],seed=8421}
   const a=i/46*Math.PI*2+(random()-.5)*.13,r=shoreRadius(a)-2-random()*5,x=Math.cos(a)*r,z=Math.sin(a)*r;if(clear(x,z,1))continue;
   const size=.65+random()*1.4;rocks.push({x,z,y:-.12,yaw:random()*6.28,sx:size/rock.width,sy:(.6+random()*.9)/rock.height,sz:size*(.8+random()*.6)/rock.width});
  }
- instances('scanned-coastal-boulders',rock.coastalGeometry,rock.material,rocks);
+ instances('scanned-coastal-boulders',rock.coastalGeometry,rock.material,rocks);for(const r of rocks)colliders.push({kind:'box',x:r.x,z:r.z,hx:r.sx*rock.width/2,hz:r.sz*rock.width/2,yaw:r.yaw,label:'海岸岩石'});
  const pebbles=[];for(let i=0;i<90;i++){const a=random()*Math.PI*2,r=shoreRadius(a)-3-random()*5,x=Math.cos(a)*r,z=Math.sin(a)*r;if(clear(x,z))continue;pebbles.push({x,z,y:-.025,yaw:random()*6.28,sx:(.08+random()*.18)/rock.width,sy:(.04+random()*.08)/rock.height,sz:(.12+random()*.2)/rock.width});}
  const pebbleGeometry=new T.IcosahedronGeometry(1,1);instances('tide-scattered-pebbles',pebbleGeometry,rock.material,pebbles.map(p=>({...p,sx:p.sx*rock.width*.5,sy:p.sy*rock.height*.5,sz:p.sz*rock.width*.5})),{shadow:false,quality:true});
  // Distant islets have irregular, weathered silhouettes rather than a blank horizon.

@@ -13,7 +13,9 @@ vec3 wetSample=texture2D(wetColor,vNatureGround*.15).rgb;
 vec3 rockSample=texture2D(rockColor,vNatureGround*.13).rgb;
 diffuseColor.rgb=mix(diffuseColor.rgb,forestSample*.96,vNatureBiome.x*.92);
 diffuseColor.rgb=mix(diffuseColor.rgb,rockSample, vNatureBiome.z*.9);
-diffuseColor.rgb=mix(diffuseColor.rgb,wetSample*.86,vNatureBiome.y*.92);`);
+diffuseColor.rgb=mix(diffuseColor.rgb,wetSample*.86,vNatureBiome.y*.92);
+float coastalLuma=dot(diffuseColor.rgb,vec3(.2126,.7152,.0722));
+diffuseColor.rgb=mix(diffuseColor.rgb,vec3(coastalLuma),.55)*vec3(.72,.82,.88);`);
   shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.32,vNatureBiome.y*.65);');
  };mat.customProgramCacheKey=()=> 'between-tides-terrain-blend-030';return mat;
 }

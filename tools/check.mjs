@@ -11,6 +11,8 @@ for(const f of ['character-body-editor.html','assets/body/activity-body.bin','as
 const launcher=await readFile(path.join(base,'開始遊戲.cmd'));
 if(launcher[0]===0xef||/[^\r]\n/.test(launcher.toString('utf8')))throw Error('Windows launcher must use CRLF without a UTF-8 BOM.');
 const natureBase=path.join(base,'assets/nature'),manifest=JSON.parse(await readFile(path.join(natureBase,'manifest.json'),'utf8'));
+const upstream=JSON.parse(await readFile(path.join(base,'UPSTREAM-MANIFEST.json'),'utf8'));
+for(const [file,original]of Object.entries(upstream.copiedModules)){const expected=upstream.localPatches?.[file]?.sha256||original,hash=createHash('sha256').update(await readFile(path.join(base,file))).digest('hex');if(hash!==expected)throw Error('Source module integrity: '+file);}
 for(const [file,sha]of Object.entries(manifest.files)){const data=await readFile(path.join(natureBase,file));if(createHash('sha256').update(data).digest('hex')!==sha)throw Error('Nature asset integrity: '+file);}
 for(const name of ['fern_02','grass_bermuda_01','rock_07']){const folder=path.join(natureBase,name),gltf=JSON.parse(await readFile(path.join(folder,name+'.gltf'),'utf8'));for(const item of [...gltf.buffers,...gltf.images])if(item.uri)await access(path.join(folder,item.uri));}
 console.log(`${files.length} JS files parse; ${imports} imports resolve; UI, launchers, bodies and ${Object.keys(manifest.files).length} nature assets verified.`);
