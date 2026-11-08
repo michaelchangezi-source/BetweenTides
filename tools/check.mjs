@@ -7,4 +7,6 @@ for(const file of files){const result=spawnSync(process.execPath,['--check',path
 const html=await readFile(path.join(base,'index.html'),'utf8'),game=await readFile(path.join(base,'island-game.js'),'utf8');
 for(const m of game.matchAll(/\$\('([^']+)'\)/g))if(!html.includes('id="'+m[1]+'"'))throw Error('Missing UI target: '+m[1]);
 for(const f of ['character-body-editor.html','assets/body/activity-body.bin','assets/characters/male-adult-09.glb','assets/characters/female-adult-03.glb','vendor/three.module.js'])await access(path.join(base,f));
+const launcher=await readFile(path.join(base,'開始遊戲.cmd'));
+if(launcher[0]===0xef||/[^\r]\n/.test(launcher.toString('utf8')))throw Error('Windows launcher must use CRLF without a UTF-8 BOM.');
 console.log(`${files.length} JS files parse; ${imports} imports resolve; main UI targets and required body assets exist.`);
