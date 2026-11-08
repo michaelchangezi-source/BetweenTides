@@ -1,0 +1,121 @@
+{
+  "license": "CC0-1.0",
+  "assets": [
+    {
+      "id": "coast_sand_02",
+      "type": "texture",
+      "source": "https://polyhaven.com/a/coast_sand_02",
+      "resolution": "1K",
+      "maps": [
+        "Diffuse",
+        "nor_gl",
+        "Rough"
+      ],
+      "authors": {
+        "Rob Tuytel": "All"
+      }
+    },
+    {
+      "id": "damp_beach_sand",
+      "type": "texture",
+      "source": "https://polyhaven.com/a/damp_beach_sand",
+      "resolution": "1K",
+      "maps": [
+        "Diffuse",
+        "nor_gl",
+        "Rough"
+      ],
+      "authors": {
+        "Dimitrios Savva": "All"
+      }
+    },
+    {
+      "id": "forest_floor",
+      "type": "texture",
+      "source": "https://polyhaven.com/a/forest_floor",
+      "resolution": "1K",
+      "maps": [
+        "Diffuse",
+        "nor_gl",
+        "Rough"
+      ],
+      "authors": {
+        "eye-candy.xyz": "All"
+      }
+    },
+    {
+      "id": "coast_land_rocks_01",
+      "type": "texture",
+      "source": "https://polyhaven.com/a/coast_land_rocks_01",
+      "resolution": "1K",
+      "maps": [
+        "Diffuse",
+        "nor_gl",
+        "Rough"
+      ],
+      "authors": {
+        "Rob Tuytel": "Photography, Processing",
+        "Rico Cilliers": "Tiling, Adjustments"
+      }
+    },
+    {
+      "id": "fern_02",
+      "type": "model",
+      "source": "https://polyhaven.com/a/fern_02",
+      "resolution": "1K glTF",
+      "authors": {
+        "Rob Tuytel": "scanning",
+        "Rico Cilliers": "modeling"
+      }
+    },
+    {
+      "id": "grass_bermuda_01",
+      "type": "model",
+      "source": "https://polyhaven.com/a/grass_bermuda_01",
+      "resolution": "1K glTF",
+      "authors": {
+        "Rico Cilliers": "All"
+      }
+    },
+    {
+      "id": "rock_07",
+      "type": "model",
+      "source": "https://polyhaven.com/a/rock_07",
+      "resolution": "1K glTF",
+      "authors": {
+        "Jenelle van Heerden": "All"
+      }
+    }
+  ],
+  "files": {
+    "coast_sand_02-color.jpg": "6854bc49936d7b2971b579095c21342ad2c8fd1495aa3382b840335202964f53",
+    "coast_sand_02-normal.jpg": "285a9b5c7f39215a1446c51a69d81228a01277ebafc48b9aeebd115066b4f796",
+    "coast_sand_02-roughness.jpg": "f2b99b9f81c7bd467107f61551ab6517cfa090efcdb10cc19bc2fc4ea347fd7f",
+    "damp_beach_sand-color.jpg": "99420d879aa16e6f262a83048bca7cd022e2b41533916d21cb5ccb97b1d3ff0c",
+    "damp_beach_sand-normal.jpg": "91e167ebe090703dc05861c296fa897e9e3ddb53227f108e29cc46688bf248b2",
+    "damp_beach_sand-roughness.jpg": "8c345e51e3b534d1aab90d233a1adc9e09f2e8ac466f9e231448117c388e3d60",
+    "forest_floor-color.jpg": "f12e5adea1741f9eb7a528bfc621f8267885b9530b74c3a8afdb823899bdbf0b",
+    "forest_floor-normal.jpg": "681f3de8c756c4d19bcda33039f953295498f38b1425ce9d56b37d6f97f6e518",
+    "forest_floor-roughness.jpg": "ece0b331f08c03f3edcd8ab6815b74a5ae20768beef64cd4f96a5b2fa26e116e",
+    "coast_land_rocks_01-color.jpg": "21ba7fb3fd61e54d4256013673cff00fc837a242c52bbbe178d55c628536a07f",
+    "coast_land_rocks_01-normal.jpg": "09a222280ae75fc1899f1403cc067d27df34d898fc9144633f281051e02165bf",
+    "coast_land_rocks_01-roughness.jpg": "25fbf1f2d469b1446bef6f93b08b82356436b5583af641f1f127a51ff52506b8",
+    "fern_02\\fern_02.gltf": "33974295ee19670af4877705fc7d91f33f42d6302f0d44a625e072271223031f",
+    "fern_02\\textures\\fern_02_arm_1k.jpg": "ebfb5d76ce9cbdaec20bcd22dce9b755f0b1b8650ef29ca13555e3e6961025d7",
+    "fern_02\\textures\\fern_02_diff_1k.jpg": "a828a6e7b4c01c826911e2eac4b3afc7457dab7b3b392a31c681ed88b7d50029",
+    "fern_02\\textures\\fern_02_nor_gl_1k.jpg": "45bce132c6e96a0864bc89ab5da51361ab3f4afa83a6669ae499ab5ca811f621",
+    "fern_02\\fern_02.bin": "fe1abb762bcbbc7ad9e86925c8080437a62add257d9280e9142fdc85c226e64c",
+    "grass_bermuda_01\\grass_bermuda_01.gltf": "a1e5bb7fcf33721dc4844d7acacab80759fccec659f1ea643f8701afc542e207",
+    "grass_bermuda_01\\textures\\grass_bermuda_01_nor_gl_1k.jpg": "4475b37d6e4d217ce03547216f62d1ef6e65cafda2355fd0cb2aeb6d919b9338",
+    "grass_bermuda_01\\textures\\grass_bermuda_01_diff_1k.jpg": "ef202eeb8f8fb3312446009acecc87e5679a7d612e4dee859d8a849e00af5fcb",
+    "grass_bermuda_01\\textures\\grass_bermuda_01_arm_1k.jpg": "38190d342fe951c33ff8c37dd2e3de37aca4cc7633e91be8b0d1c1f71057a641",
+    "grass_bermuda_01\\grass_bermuda_01.bin": "b98be48b43afb9d57f6c722d918a49996635064b829b16dc14ef4a48c0f04dae",
+    "rock_07\\rock_07.gltf": "efcc2dcaa133ff8ad5c865dc2135772e8f5dbc83fa38db2ee2cf25382436b6e6",
+    "rock_07\\rock_07.bin": "e4a532a6d6cf4a08c288f501b790f32cba0528136a29959ce774c3cd39369e7e",
+    "rock_07\\textures\\rock_07_arm_1k.jpg": "1ed76e9a8542c76bdc6b7b018720ae1f52cd75d9f5ae719f613de3f5032cf4da",
+    "rock_07\\textures\\rock_07_diff_1k.jpg": "8ff1965aa1664cc4abcc0131c44ee2b97ab14d6e131d7a51429ff261eeb101c8",
+    "rock_07\\textures\\rock_07_nor_gl_1k.jpg": "57cb2210951aeb376164fce5f7c65f03e5599def04873b56cad0f173c275d78d",
+    "fern_02-alpha.png": "ea3c64284c7ebdeedf484d2d816eae92825ec526140c3bb83859ddc7a64001f9",
+    "grass_bermuda_01-alpha.png": "e58b3052aad2f107cdd763e437f80ed8fb5a31bcc43b44023f7f767cb3d9888e"
+  }
+}

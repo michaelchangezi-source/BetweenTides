@@ -4,7 +4,7 @@ const ROUTES={
  Karina:[['garden','照料菜圃',31],['spring','整理淡水',24],['camp','在樹蔭休息',38],['lagoon','沿潮池散步',26],['fire','準備晚餐',29],['lookout','看海休息',36]],
  Sunderland:[['grove','收集枝條',25],['fire','整理營火',35],['lagoon','在潮池找食物',32],['camp','休息與閱讀',27],['garden','查看幼苗',34],['spring','裝水',28]]
 };
-const validPoint=(x,z)=>Number.isFinite(x)&&Number.isFinite(z)&&Math.hypot(x,z)<36;
+const validPoint=(x,z)=>Number.isFinite(x)&&Number.isFinite(z)&&Math.hypot(x,z)<52;
 export function normalizeNpcActivities(raw){
  const result={};for(const name of Object.keys(ROUTES)){const s=raw?.[name];if(!s||!validPoint(s.x,s.z))continue;result[name]={x:s.x,z:s.z,index:Number.isInteger(s.index)?Math.max(0,s.index)%ROUTES[name].length:0,phase:s.phase==='acting'?'acting':'walking',remaining:Number.isFinite(s.remaining)?Math.max(0,Math.min(60,s.remaining)):0};}return result;
 }

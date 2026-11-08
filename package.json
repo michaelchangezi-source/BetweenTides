@@ -1,1 +1,1 @@
-{"name":"between-tides","version":"0.2.0","private":true,"type":"module","scripts":{"start":"node server.cjs --open","test":"node --test tests/*.test.js","check":"node tools/check.mjs"},"engines":{"node":">=18"}}
+{"name":"between-tides","version":"0.3.0","private":true,"type":"module","scripts":{"start":"node server.cjs --open","test":"node --test tests/*.test.js","check":"node tools/check.mjs"},"engines":{"node":">=18"}}
